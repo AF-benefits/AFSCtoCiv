@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Force & Space Force Jobs to Civilian Careers</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg2: #0d1a2d;
+      --panel: rgba(255,255,255,.06);
+      --panel-strong: rgba(255,255,255,.1);
+      --text: #eef4ff;
+      --muted: #b9c6dc;
+      --line: rgba(255,255,255,.12);
+      --accent: #6fb6ff;
+      --accent2: #b6d7ff;
+      --gold: #f2c14e;
+      --shadow: 0 16px 40px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(111,182,255,.18), transparent 24%),
+        radial-gradient(circle at top left, rgba(242,193,78,.12), transparent 22%),
+        linear-gradient(180deg, #060c17 0%, var(--bg) 45%, #091321 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .hero {
+      padding: 64px 0 28px;
+    }
+    .hero-box {
+      background:
+        linear-gradient(135deg, rgba(111,182,255,.13), rgba(255,255,255,.03)),
+        rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(242,193,78,.12);
+      color: #ffe29a;
+      border: 1px solid rgba(242,193,78,.22);
+      font-size: .88rem;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 1.03;
+      letter-spacing: -.03em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 830px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+    }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(8,17,31,.8);
+      border-bottom: 1px solid var(--line);
+    }
+    .controls-inner {
+      padding: 16px 0;
+      display: grid;
+      grid-template-columns: 1.6fr .7fr .9fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    input, select, button {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 14px;
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(111,182,255,.28), rgba(111,182,255,.15));
+      font-weight: 700;
+    }
+    main {
+      padding: 28px 0 38px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2vw, 2rem);
+    }
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 220px;
+    }
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+    .afsc {
+      color: var(--accent2);
+      margin-bottom: 10px;
+      font-size: .98rem;
+    }
+    .transfer {
+      color: var(--muted);
+      margin: 0;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    .service {
+      background: rgba(111,182,255,.12);
+      color: #d7ebff;
+    }
+    .category {
+      background: rgba(255,255,255,.05);
+      color: #eaf0fb;
+    }
+    .callout {
+      margin-top: 28px;
+      background: rgba(242,193,78,.08);
+      border: 1px solid rgba(242,193,78,.2);
+      border-radius: 20px;
+      padding: 20px;
+      color: #f7e9b7;
+    }
+    footer {
+      padding: 24px 0 56px;
+      color: var(--muted);
+    }
+    footer a {
+      color: #cbe2ff;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .empty {
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.03);
+    }
+    @media (max-width: 980px) {
+      .stats, .grid, .controls-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      .stats, .grid, .controls-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 28px;
+      }
+      .hero-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-box">
+        <div class="eyebrow">Recruiting-ready website • Searchable • Single-file HTML</div>
+        <h1>Air Force &amp; Space Force Jobs<br/>to Civilian Careers</h1>
+        <p class="lead">
+          Browse Air Force and Space Force career fields, search job titles and AFSC/SFSC codes,
+          and show applicants how military experience can translate into civilian careers.
+          This site is built as a recruiter-friendly overview using official Air Force and Space Force career sources,
+          then organized into a practical transfer guide.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>80</strong> jobs and pathways</div>
+          <div class="stat"><strong>8</strong> Air Force categories</div>
+          <div class="stat"><strong>5</strong> Space Force categories</div>
+          <div class="stat"><strong>Searchable</strong> by title, code, or transfer</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="wrap controls-inner">
+      <input id="search" type="text" placeholder="Search by job, AFSC/SFSC, civilian career, or keyword..." />
+      <select id="serviceFilter">
+        <option value="all">All services</option>
+        <option value="Air Force">Air Force</option>
+        <option value="Space Force">Space Force</option>
+      </select>
+      <select id="categoryFilter">
+        <option value="all">All categories</option>
+        <option value="Civil Engineering &amp; Trades">Civil Engineering &amp; Trades</option><option value="Cyber">Cyber</option><option value="Cyber &amp; Communications">Cyber &amp; Communications</option><option value="Engineering &amp; Acquisition">Engineering &amp; Acquisition</option><option value="Intelligence">Intelligence</option><option value="Intelligence &amp; ISR">Intelligence &amp; ISR</option><option value="Logistics &amp; Transportation">Logistics &amp; Transportation</option><option value="Maintenance &amp; Repair">Maintenance &amp; Repair</option><option value="Medical &amp; Healthcare">Medical &amp; Healthcare</option><option value="Operations &amp; Aviation">Operations &amp; Aviation</option><option value="Security, Law &amp; Support">Security, Law &amp; Support</option><option value="Space Operations">Space Operations</option><option value="Support">Support</option>
+      </select>
+      <button id="resetBtn" type="button">Reset</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Career list</h2>
+        <p><span id="resultsCount">80</span> matching results</p>
+      </div>
+
+      <div id="cards" class="grid">
+        
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation pilot 11x airline pilot, charter pilot, aviation manager, flight instructor">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Pilot</h3>
+      <div class="afsc">AFSC / SFSC: <strong>11X</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Airline pilot, charter pilot, aviation manager, flight instructor</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation combat systems officer 12x mission systems operator, aviation operations analyst, defense contractor operations specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Combat Systems Officer</h3>
+      <div class="afsc">AFSC / SFSC: <strong>12X</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Mission systems operator, aviation operations analyst, defense contractor operations specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation air battle manager 13b air traffic operations, command-and-control specialist, operations manager">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Air Battle Manager</h3>
+      <div class="afsc">AFSC / SFSC: <strong>13B</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Air traffic operations, command-and-control specialist, operations manager</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation remotely piloted aircraft pilot 18x / 1u0 drone pilot, uav operator, aerial survey specialist, public safety drone operator">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Remotely Piloted Aircraft Pilot</h3>
+      <div class="afsc">AFSC / SFSC: <strong>18X / 1U0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Drone pilot, UAV operator, aerial survey specialist, public safety drone operator</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation sensor operator 1u1 isr analyst, drone sensor operator, geospatial support specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Sensor Operator</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1U1</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> ISR analyst, drone sensor operator, geospatial support specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation special warfare: pararescue 1z1 paramedic, rescue specialist, emergency services, search-and-rescue">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Special Warfare: Pararescue</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1Z1</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Paramedic, rescue specialist, emergency services, search-and-rescue</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation special warfare: combat control 1z2 airfield operations, special operations support, emergency management">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Special Warfare: Combat Control</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1Z2</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Airfield operations, special operations support, emergency management</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation special warfare: tacp 1z3 joint fires coordinator, emergency response, public safety operations">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Special Warfare: TACP</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1Z3</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Joint fires coordinator, emergency response, public safety operations</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation special warfare: special reconnaissance 1z4 reconnaissance analyst, field operations, intelligence support">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Special Warfare: Special Reconnaissance</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1Z4</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Reconnaissance analyst, field operations, intelligence support</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation mobility force aviator / aircrew roles 1a series flight operations, load planning, crew operations, airline support roles">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Mobility Force Aviator / Aircrew roles</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1A series</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Flight operations, load planning, crew operations, airline support roles</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Operations &amp; Aviation" data-search="air force operations &amp; aviation flight attendant 1a6 corporate flight attendant, executive aviation services, hospitality operations">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Operations &amp; Aviation</span>
+      </div>
+      <h3>Flight Attendant</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1A6</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Corporate flight attendant, executive aviation services, hospitality operations</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Maintenance &amp; Repair" data-search="air force maintenance &amp; repair aircraft maintenance 2a3 / 2a5 a&amp;p mechanic, aircraft maintenance technician, airline maintenance">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Maintenance &amp; Repair</span>
+      </div>
+      <h3>Aircraft Maintenance</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2A3 / 2A5</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> A&amp;P mechanic, aircraft maintenance technician, airline maintenance</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Maintenance &amp; Repair" data-search="air force maintenance &amp; repair aerospace propulsion 2a6 jet engine mechanic, turbine technician, powerplant specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Maintenance &amp; Repair</span>
+      </div>
+      <h3>Aerospace Propulsion</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2A6</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Jet engine mechanic, turbine technician, powerplant specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Maintenance &amp; Repair" data-search="air force maintenance &amp; repair avionics test station and components 2a0 / 2a9 avionics technician, electronics technician, aerospace electronics">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Maintenance &amp; Repair</span>
+      </div>
+      <h3>Avionics Test Station and Components</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2A0 / 2A9</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Avionics technician, electronics technician, aerospace electronics</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Maintenance &amp; Repair" data-search="air force maintenance &amp; repair metals technology 2a7 welder, fabricator, sheet metal mechanic, manufacturing technician">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Maintenance &amp; Repair</span>
+      </div>
+      <h3>Metals Technology</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2A7</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Welder, fabricator, sheet metal mechanic, manufacturing technician</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Maintenance &amp; Repair" data-search="air force maintenance &amp; repair munitions systems 2w0 ammunition logistics, explosives safety, inventory control">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Maintenance &amp; Repair</span>
+      </div>
+      <h3>Munitions Systems</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2W0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Ammunition logistics, explosives safety, inventory control</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Maintenance &amp; Repair" data-search="air force maintenance &amp; repair nondestructive inspection 2a7x2 quality assurance inspector, ndi/ndt technician">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Maintenance &amp; Repair</span>
+      </div>
+      <h3>Nondestructive Inspection</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2A7X2</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Quality assurance inspector, NDI/NDT technician</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Maintenance &amp; Repair" data-search="air force maintenance &amp; repair pmel / precision measurement equipment laboratory 2p0 calibration technician, metrology technician, quality lab specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Maintenance &amp; Repair</span>
+      </div>
+      <h3>PMEL / Precision Measurement Equipment Laboratory</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2P0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Calibration technician, metrology technician, quality lab specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Logistics &amp; Transportation" data-search="air force logistics &amp; transportation logistics plans 2g0 logistics planner, supply chain analyst, operations coordinator">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Logistics &amp; Transportation</span>
+      </div>
+      <h3>Logistics Plans</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2G0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Logistics planner, supply chain analyst, operations coordinator</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Logistics &amp; Transportation" data-search="air force logistics &amp; transportation materiel management 2s0 inventory manager, supply chain specialist, warehouse supervisor">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Logistics &amp; Transportation</span>
+      </div>
+      <h3>Materiel Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2S0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Inventory manager, supply chain specialist, warehouse supervisor</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Logistics &amp; Transportation" data-search="air force logistics &amp; transportation traffic management 2t0 transportation coordinator, freight operations, shipping manager">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Logistics &amp; Transportation</span>
+      </div>
+      <h3>Traffic Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2T0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Transportation coordinator, freight operations, shipping manager</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Logistics &amp; Transportation" data-search="air force logistics &amp; transportation vehicle operations 2t1 fleet manager, transportation dispatcher, commercial driving support">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Logistics &amp; Transportation</span>
+      </div>
+      <h3>Vehicle Operations</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2T1</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Fleet manager, transportation dispatcher, commercial driving support</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Logistics &amp; Transportation" data-search="air force logistics &amp; transportation air transportation 2t2 cargo operations, airline ramp operations, logistics specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Logistics &amp; Transportation</span>
+      </div>
+      <h3>Air Transportation</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2T2</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Cargo operations, airline ramp operations, logistics specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Logistics &amp; Transportation" data-search="air force logistics &amp; transportation vehicle management 2t3 fleet maintenance supervisor, diesel tech, equipment manager">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Logistics &amp; Transportation</span>
+      </div>
+      <h3>Vehicle Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2T3</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Fleet maintenance supervisor, diesel tech, equipment manager</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Logistics &amp; Transportation" data-search="air force logistics &amp; transportation ground transportation support 2t-series commercial logistics, distribution operations, transportation planning">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Logistics &amp; Transportation</span>
+      </div>
+      <h3>Ground Transportation Support</h3>
+      <div class="afsc">AFSC / SFSC: <strong>2T-series</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Commercial logistics, distribution operations, transportation planning</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Cyber &amp; Communications" data-search="air force cyber &amp; communications cyber warfare operations officer 17x cybersecurity manager, red team analyst, information security lead">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Cyber &amp; Communications</span>
+      </div>
+      <h3>Cyber Warfare Operations Officer</h3>
+      <div class="afsc">AFSC / SFSC: <strong>17X</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Cybersecurity manager, red team analyst, information security lead</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Cyber &amp; Communications" data-search="air force cyber &amp; communications cyber defense operations 1d7 cybersecurity analyst, soc analyst, incident responder">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Cyber &amp; Communications</span>
+      </div>
+      <h3>Cyber Defense Operations</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1D7</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Cybersecurity analyst, SOC analyst, incident responder</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Cyber &amp; Communications" data-search="air force cyber &amp; communications network systems 1d7 network engineer, systems administrator, infrastructure specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Cyber &amp; Communications</span>
+      </div>
+      <h3>Network Systems</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1D7</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Network engineer, systems administrator, infrastructure specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Cyber &amp; Communications" data-search="air force cyber &amp; communications rf transmission / spectrum 1d7 rf engineer, telecom technician, wireless systems specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Cyber &amp; Communications</span>
+      </div>
+      <h3>RF Transmission / Spectrum</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1D7</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> RF engineer, telecom technician, wireless systems specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Cyber &amp; Communications" data-search="air force cyber &amp; communications client systems / help desk 1d7 it support specialist, desktop admin, service desk lead">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Cyber &amp; Communications</span>
+      </div>
+      <h3>Client Systems / Help Desk</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1D7</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> IT support specialist, desktop admin, service desk lead</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Cyber &amp; Communications" data-search="air force cyber &amp; communications knowledge operations / data systems 1d7 / 3d database support, information management, business systems analyst">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Cyber &amp; Communications</span>
+      </div>
+      <h3>Knowledge Operations / Data Systems</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1D7 / 3D</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Database support, information management, business systems analyst</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Intelligence &amp; ISR" data-search="air force intelligence &amp; isr all-source intelligence 1n0 intelligence analyst, risk analyst, investigations support">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Intelligence &amp; ISR</span>
+      </div>
+      <h3>All-Source Intelligence</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1N0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Intelligence analyst, risk analyst, investigations support</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Intelligence &amp; ISR" data-search="air force intelligence &amp; isr geospatial intelligence 1n1 gis analyst, imagery analyst, remote sensing technician">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Intelligence &amp; ISR</span>
+      </div>
+      <h3>Geospatial Intelligence</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1N1</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> GIS analyst, imagery analyst, remote sensing technician</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Intelligence &amp; ISR" data-search="air force intelligence &amp; isr signals intelligence 1n2 signals analyst, spectrum analyst, technical intelligence">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Intelligence &amp; ISR</span>
+      </div>
+      <h3>Signals Intelligence</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1N2</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Signals analyst, spectrum analyst, technical intelligence</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Intelligence &amp; ISR" data-search="air force intelligence &amp; isr cryptologic language analyst 1n3 linguist, translator, intelligence language analyst">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Intelligence &amp; ISR</span>
+      </div>
+      <h3>Cryptologic Language Analyst</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1N3</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Linguist, translator, intelligence language analyst</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Intelligence &amp; ISR" data-search="air force intelligence &amp; isr fusion analyst 1n4 data analyst, intelligence fusion, operations research support">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Intelligence &amp; ISR</span>
+      </div>
+      <h3>Fusion Analyst</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1N4</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Data analyst, intelligence fusion, operations research support</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Intelligence &amp; ISR" data-search="air force intelligence &amp; isr targeting analyst 1n8 targeting specialist, isr planner, mission analysis">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Intelligence &amp; ISR</span>
+      </div>
+      <h3>Targeting Analyst</h3>
+      <div class="afsc">AFSC / SFSC: <strong>1N8</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Targeting specialist, ISR planner, mission analysis</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Intelligence &amp; ISR" data-search="air force intelligence &amp; isr intelligence officer 14n intel manager, security consultant, defense analyst">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Intelligence &amp; ISR</span>
+      </div>
+      <h3>Intelligence Officer</h3>
+      <div class="afsc">AFSC / SFSC: <strong>14N</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Intel manager, security consultant, defense analyst</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare aerospace medical service 4n0 emt, medical assistant, patient care technician">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Aerospace Medical Service</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4N0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> EMT, medical assistant, patient care technician</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare health services management 4a0 healthcare administrator, medical office manager">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Health Services Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4A0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Healthcare administrator, medical office manager</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare pharmacy technician 4p0 pharmacy tech, medication inventory specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Pharmacy Technician</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4P0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Pharmacy tech, medication inventory specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare public health 4e0 public health technician, health program coordinator">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Public Health</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4E0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Public health technician, health program coordinator</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare dental assistant 4y0 dental assistant, clinic support specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Dental Assistant</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4Y0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Dental assistant, clinic support specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare diagnostic imaging 4r0 radiology tech, imaging assistant">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Diagnostic Imaging</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4R0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Radiology tech, imaging assistant</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare medical laboratory 4t0 lab technician, clinical lab assistant">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Medical Laboratory</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4T0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Lab technician, clinical lab assistant</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare mental health service 4c0 behavioral health technician, case support specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Mental Health Service</h3>
+      <div class="afsc">AFSC / SFSC: <strong>4C0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Behavioral health technician, case support specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare nursing 46x registered nurse, case manager, clinical supervisor">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Nursing</h3>
+      <div class="afsc">AFSC / SFSC: <strong>46X</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Registered nurse, case manager, clinical supervisor</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Medical &amp; Healthcare" data-search="air force medical &amp; healthcare physician and specialist roles 44x / 45x / 48x physician, surgeon, specialist practice roles">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Medical &amp; Healthcare</span>
+      </div>
+      <h3>Physician and Specialist roles</h3>
+      <div class="afsc">AFSC / SFSC: <strong>44X / 45X / 48X</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Physician, surgeon, specialist practice roles</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades electrical systems 3e0 electrician, facilities technician, building systems tech">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Electrical Systems</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Electrician, facilities technician, building systems tech</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades heating, ventilation, ac, and refrigeration 3e1 hvac technician, refrigeration mechanic, facilities maintenance">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Heating, Ventilation, AC, and Refrigeration</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E1</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> HVAC technician, refrigeration mechanic, facilities maintenance</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades pavements and construction equipment 3e2 heavy equipment operator, construction foreman">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Pavements and Construction Equipment</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E2</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Heavy equipment operator, construction foreman</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades structural 3e3 carpenter, building maintenance technician, construction specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Structural</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E3</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Carpenter, building maintenance technician, construction specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades water and fuel systems maintenance 3e4 utilities technician, water systems operator, fuel systems specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Water and Fuel Systems Maintenance</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E4</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Utilities technician, water systems operator, fuel systems specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades engineering 3e5 engineering technician, cad support, project technician">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Engineering</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E5</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Engineering technician, CAD support, project technician</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades operations management 3e6 facilities operations supervisor, project manager">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Operations Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E6</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Facilities operations supervisor, project manager</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades fire protection 3e7 firefighter, fire inspector, emergency response">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Fire Protection</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E7</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Firefighter, fire inspector, emergency response</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades explosive ordnance disposal 3e8 bomb squad support, public safety eod, hazardous devices">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Explosive Ordnance Disposal</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E8</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Bomb squad support, public safety EOD, hazardous devices</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Civil Engineering &amp; Trades" data-search="air force civil engineering &amp; trades emergency management 3e9 emergency manager, disaster preparedness coordinator">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Civil Engineering &amp; Trades</span>
+      </div>
+      <h3>Emergency Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3E9</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Emergency manager, disaster preparedness coordinator</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support security forces 3p0 police officer, federal security, private security manager">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Security Forces</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3P0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Police officer, federal security, private security manager</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support special investigations / osi-related pathways various/officer investigations, federal law enforcement support, intelligence investigations">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Special Investigations / OSI-related pathways</h3>
+      <div class="afsc">AFSC / SFSC: <strong>various/officer</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Investigations, federal law enforcement support, intelligence investigations</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support paralegal 5j0 paralegal, legal assistant, compliance support">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Paralegal</h3>
+      <div class="afsc">AFSC / SFSC: <strong>5J0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Paralegal, legal assistant, compliance support</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support financial management 6f0 accountant, budget analyst, finance technician">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Financial Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>6F0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Accountant, budget analyst, finance technician</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support personnel 3f0 hr specialist, talent operations, personnel coordinator">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Personnel</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3F0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> HR specialist, talent operations, personnel coordinator</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support administration 3f5 administrative assistant, executive assistant, office manager">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Administration</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3F5</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Administrative assistant, executive assistant, office manager</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support manpower 3f3 workforce analyst, process improvement specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Manpower</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3F3</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Workforce analyst, process improvement specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support education and training 3f2 / 3s2 corporate trainer, learning specialist, instructor">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Education and Training</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3F2 / 3S2</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Corporate trainer, learning specialist, instructor</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support services 3f1 / 3m0 hospitality, lodging, food service, fitness management">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Services</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3F1 / 3M0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Hospitality, lodging, food service, fitness management</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support public affairs 3n0 public relations, media production, communications specialist">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Public Affairs</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3N0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Public relations, media production, communications specialist</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support band 3n1 professional music, performance, music education">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Band</h3>
+      <div class="afsc">AFSC / SFSC: <strong>3N1</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Professional music, performance, music education</p>
+    </article>
+    
+    <article class="card" data-service="Air Force" data-category="Security, Law &amp; Support" data-search="air force security, law &amp; support religious affairs 5r0 program support, chaplain support, nonprofit operations">
+      <div class="pill-row">
+        <span class="pill service">Air Force</span>
+        <span class="pill category">Security, Law &amp; Support</span>
+      </div>
+      <h3>Religious Affairs</h3>
+      <div class="afsc">AFSC / SFSC: <strong>5R0</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Program support, chaplain support, nonprofit operations</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Space Operations" data-search="space force space operations space systems operations 5s satellite operations, mission control, launch support, aerospace operations">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Space Operations</span>
+      </div>
+      <h3>Space Systems Operations</h3>
+      <div class="afsc">AFSC / SFSC: <strong>5S</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Satellite operations, mission control, launch support, aerospace operations</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Space Operations" data-search="space force space operations orbital warfare / space domain awareness pathways 5s-related space surveillance, orbital analyst, mission operations">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Space Operations</span>
+      </div>
+      <h3>Orbital Warfare / Space Domain Awareness pathways</h3>
+      <div class="afsc">AFSC / SFSC: <strong>5S-related</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Space surveillance, orbital analyst, mission operations</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Cyber" data-search="space force cyber cyber operations 5c cybersecurity analyst, network defense, cyber operations">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Cyber</span>
+      </div>
+      <h3>Cyber Operations</h3>
+      <div class="afsc">AFSC / SFSC: <strong>5C</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Cybersecurity analyst, network defense, cyber operations</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Cyber" data-search="space force cyber cyber warfare support 5c-related soc analyst, cyber defense engineer, communications security">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Cyber</span>
+      </div>
+      <h3>Cyber Warfare Support</h3>
+      <div class="afsc">AFSC / SFSC: <strong>5C-related</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> SOC analyst, cyber defense engineer, communications security</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Intelligence" data-search="space force intelligence intelligence analyst 5i intelligence analyst, threat analyst, defense intelligence">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Intelligence</span>
+      </div>
+      <h3>Intelligence Analyst</h3>
+      <div class="afsc">AFSC / SFSC: <strong>5I</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Intelligence analyst, threat analyst, defense intelligence</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Engineering &amp; Acquisition" data-search="space force engineering &amp; acquisition science and engineering pathways officer/civilian pathways systems engineer, aerospace engineer, test engineer">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Engineering &amp; Acquisition</span>
+      </div>
+      <h3>Science and Engineering pathways</h3>
+      <div class="afsc">AFSC / SFSC: <strong>officer/civilian pathways</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Systems engineer, aerospace engineer, test engineer</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Engineering &amp; Acquisition" data-search="space force engineering &amp; acquisition developmental engineering officer/civilian pathways product development, systems integration, r&amp;d engineer">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Engineering &amp; Acquisition</span>
+      </div>
+      <h3>Developmental Engineering</h3>
+      <div class="afsc">AFSC / SFSC: <strong>officer/civilian pathways</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Product development, systems integration, R&amp;D engineer</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Engineering &amp; Acquisition" data-search="space force engineering &amp; acquisition program management / acquisitions civilian/officer pathways program manager, acquisitions analyst, contract support">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Engineering &amp; Acquisition</span>
+      </div>
+      <h3>Program Management / Acquisitions</h3>
+      <div class="afsc">AFSC / SFSC: <strong>civilian/officer pathways</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Program manager, acquisitions analyst, contract support</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Support" data-search="space force support financial management support pathway budget analyst, financial manager, resource analyst">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Support</span>
+      </div>
+      <h3>Financial Management</h3>
+      <div class="afsc">AFSC / SFSC: <strong>support pathway</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Budget analyst, financial manager, resource analyst</p>
+    </article>
+    
+    <article class="card" data-service="Space Force" data-category="Support" data-search="space force support operations support / mission support support pathway operations coordinator, admin support, readiness support">
+      <div class="pill-row">
+        <span class="pill service">Space Force</span>
+        <span class="pill category">Support</span>
+      </div>
+      <h3>Operations Support / Mission Support</h3>
+      <div class="afsc">AFSC / SFSC: <strong>support pathway</strong></div>
+      <p class="transfer"><strong>Civilian transfer:</strong> Operations coordinator, admin support, readiness support</p>
+    </article>
+    
+      </div>
+
+      <div id="emptyState" class="empty hidden">
+        No matches found. Try a broader keyword like <strong>cyber</strong>, <strong>medical</strong>, <strong>pilot</strong>, <strong>security</strong>, or <strong>space</strong>.
+      </div>
+
+      <div class="callout">
+        <strong>Important note:</strong> Military career availability, exact specialty names, and accession paths can change.
+        Use this website as a recruiter conversation tool and cross-check live openings with the official Air Force and Space Force career finders.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Official source pages used for this build:</strong></p>
+      <p>
+        <a href="https://www.airforce.com/careers" target="_blank" rel="noopener">Air Force Careers</a> •
+        <a href="https://www.airforce.com/careers/career-finder" target="_blank" rel="noopener">Air Force Career Finder</a> •
+        <a href="https://www.airforce.com/careers/healthcare" target="_blank" rel="noopener">Air Force Healthcare Careers</a> •
+        <a href="https://www.airforce.com/careers/special-warfare-and-combat-support/special-warfare" target="_blank" rel="noopener">Air Force Special Warfare</a> •
+        <a href="https://www.spaceforce.com/careers" target="_blank" rel="noopener">Space Force Careers</a> •
+        <a href="https://www.spaceforce.com/career-finder" target="_blank" rel="noopener">Space Force Career Finder</a> •
+        <a href="https://www.spaceforce.com/enlisted-careers/space-systems-operator" target="_blank" rel="noopener">Space Systems Operations</a> •
+        <a href="https://www.spaceforce.com/enlisted-careers/cyber-operations" target="_blank" rel="noopener">Space Force Cyber Operations</a>
+      </p>
+      <p>This file is standalone HTML. You can open it in a browser, upload it to GitHub Pages, or edit the card list directly in the source.</p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const serviceFilter = document.getElementById('serviceFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const resetBtn = document.getElementById('resetBtn');
+    const cards = [...document.querySelectorAll('.card')];
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const service = serviceFilter.value;
+      const category = categoryFilter.value;
+      let visible = 0;
+
+      cards.forEach(card => {
+        const matchesSearch = !q || card.dataset.search.includes(q);
+        const matchesService = service === 'all' || card.dataset.service === service;
+        const matchesCategory = category === 'all' || card.dataset.category === category;
+        const show = matchesSearch && matchesService && matchesCategory;
+        card.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      });
+
+      resultsCount.textContent = visible;
+      emptyState.classList.toggle('hidden', visible !== 0);
+    }
+
+    [searchInput, serviceFilter, categoryFilter].forEach(el => {
+      el.addEventListener('input', applyFilters);
+      el.addEventListener('change', applyFilters);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      serviceFilter.value = 'all';
+      categoryFilter.value = 'all';
+      applyFilters();
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>
